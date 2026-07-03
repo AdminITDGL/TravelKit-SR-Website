@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "travelkit-sr",
+      "runtimeExecutable": "C:\\xampp\\php\\php.exe",
+      "runtimeArgs": ["-S", "localhost:8765", "-t", "C:\\Users\\Prashant\\Desktop\\ALL\\TravelKit-Sr"],
+      "port": 8765
+    }
+  ]
+}

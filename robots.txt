@@ -1,0 +1,61 @@
+# =========================================================================
+# TravelKit SR — robots.txt
+# =========================================================================
+
+User-agent: *
+Allow: /
+Allow: /assets/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /admin/
+Disallow: /database/
+Disallow: /logs/
+Disallow: /data/
+Disallow: /blog/data/
+Disallow: /*.env
+Disallow: /*.log
+Disallow: /*.bak
+Disallow: /composer.*
+Disallow: /vendor/
+Disallow: /*?*         # avoid indexing query-string variants of the same page
+Allow: /blog/          # but do allow blog listing
+Disallow: /blog/search.php
+Disallow: /blog/search
+Disallow: /*?page=*    # paginated pages — canonical to page 1
+
+# AI crawlers — explicitly allow for Generative Engine Optimization
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /includes/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /includes/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+# Rejected — content-scraping bots with no user benefit
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10
+
+User-agent: MJ12bot
+Disallow: /
+
+# Sitemap
+Sitemap: https://travelkitsr.nl/sitemap.xml

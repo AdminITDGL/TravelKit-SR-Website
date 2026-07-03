@@ -1,0 +1,82 @@
+# =========================================================================
+# TravelKit SR — Git Ignore
+# =========================================================================
+
+# --- OS / editor noise -----------------------------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.swp
+*.swo
+*~
+
+# --- IDE -------------------------------------------------------------------
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.project
+.settings/
+nbproject/
+
+# --- PHP / Composer --------------------------------------------------------
+/vendor/
+composer.phar
+composer.lock
+.phpunit.result.cache
+.php-cs-fixer.cache
+.phpcs-cache
+
+# --- Node (optional build tooling) -----------------------------------------
+/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+package-lock.json
+yarn.lock
+
+# --- Environment / secrets -------------------------------------------------
+.env
+.env.*
+!.env.example
+includes/config/config.local.php
+includes/config/smtp.php
+includes/config/db.php
+
+# --- Logs / runtime --------------------------------------------------------
+/logs/*.log
+/logs/*.txt
+!/logs/.gitkeep
+
+# --- Uploads / user-generated ----------------------------------------------
+/uploads/
+/data/leads/
+/data/exports/
+
+# --- Build artefacts -------------------------------------------------------
+/dist/
+/build/
+/tmp/
+/cache/
+*.min.js.map
+*.min.css.map
+
+# --- Backups ---------------------------------------------------------------
+*.bak
+*.backup
+*.old
+*.orig
+
+# --- cPanel / hosting ------------------------------------------------------
+error_log
+cgi-bin/
+.htpasswd
+
+# --- OS-specific PowerShell/Windows ----------------------------------------
+*.ps1.bak
+
+# Local logo backup (before auto-crop)
+assets/images/logo/logo-travelkit-sr-original.png

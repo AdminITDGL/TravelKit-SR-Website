@@ -1,0 +1,25 @@
+# =========================================================================
+# TravelKit SR — Blog pretty URLs (Apache production)
+# The PHP built-in server ignores .htaccess, so in dev the query-string
+# URLs (?slug= / ?q=) are used directly. On cPanel Apache this rewrites
+# clean URLs to the PHP files under the hood.
+# =========================================================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /blog/
+
+    # /blog/                  -> /blog/index.php
+    RewriteRule ^$                              index.php               [L]
+
+    # /blog/search/<query>    -> /blog/search.php?q=<query>
+    RewriteRule ^search/([^/]+)/?$              search.php?q=$1         [QSA,L]
+
+    # /blog/category/<slug>/  -> /blog/category.php?slug=<slug>
+    RewriteRule ^category/([a-z0-9-]+)/?$       category.php?slug=$1    [QSA,L]
+
+    # /blog/<slug>/           -> /blog/post.php?slug=<slug>
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([a-z0-9-]+)/?$                post.php?slug=$1        [QSA,L]
+</IfModule>
